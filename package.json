@@ -1,7 +1,12 @@
 {
   "name": "newdawn-website",
   "version": "0.1.0",
+  "description": "New Dawn — public website and admin API",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rook-WoW/newdawn-website.git"
+  },
   "type": "module",
   "scripts": {
     "dev:clean": "npx --yes kill-port 4000 5173",
