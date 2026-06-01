@@ -1,0 +1,90 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #050508;
+    --bg-surface: #0c0a12;
+    --bg-elevated: #14101c;
+    --border: #2a2438;
+    --border-gold: #5a4828;
+    --gold: #c8922a;
+    --gold-light: #e6a830;
+    --gold-dim: #6a4010;
+    --gold-glow: rgba(200, 146, 42, 0.35);
+    --purple-deep: #1a1028;
+    --purple-mid: #2a1840;
+    --green: #4caf50;
+    --red: #e53935;
+    --text: #e8e4dc;
+    --text-dim: #9a94a8;
+    --text-muted: #5c5668;
+    --font-ui: 'Segoe UI', system-ui, sans-serif;
+    --font-serif: 'Cinzel', Georgia, serif;
+    --font-display: 'Cinzel Decorative', Georgia, serif;
+    --radius: 4px;
+    --header-h: 64px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(80, 40, 120, 0.25), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(200, 146, 42, 0.06), transparent),
+        linear-gradient(180deg, #08060c 0%, #050508 100%);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+a {
+    color: var(--gold-light);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: inherit;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+code {
+    font-size: 0.88em;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+}
