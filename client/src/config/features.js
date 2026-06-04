@@ -1,4 +1,4 @@
-import { artUrl } from './art.js';
+import { artUrl, resolveFeatureImage } from './art.js';
 import { NEW_DAWN_CLASSES } from './copy.js';
 
 const icon = (name) => artUrl(`/icons/features/${name}.jpg`);
@@ -10,15 +10,16 @@ export const FEATURE_SPOTLIGHTS = [
         eyebrow: 'The foundation',
         title: 'True',
         titleAccent: 'Classic+',
-        text: 'We run on a 3.3.5a client for stability — then meticulously strip and retune until pacing, tone, and progression feel like the Vanilla you remember. Not a Wrath leveling curve wearing a Classic badge.',
+        text: 'True Vanilla pacing, tone, and progression — level 60 focused, no out-of-era curve. Classic+ is new content on that foundation, not a different expansion.',
         bullets: [
             'Level-60 focused journey',
-            'Vanilla cadence, modern client quality',
+            'Authentic Vanilla cadence',
             'Every patch signed and delivered by our launcher',
         ],
         icon: icon('vanilla'),
         iconAlt: 'Classic Plus',
-        stat: { value: '3.3.5a', label: 'Meticulously Vanilla' },
+        image: resolveFeatureImage('vanilla'),
+        stat: { value: 'True', label: 'Vanilla Classic+' },
     },
     {
         id: 'new-classes',
@@ -39,6 +40,7 @@ export const FEATURE_SPOTLIGHTS = [
             { src: icon('warden'), alt: 'Warden' },
             { src: icon('spellbreaker'), alt: 'Spellbreaker' },
         ],
+        image: resolveFeatureImage('classes'),
         stat: { value: '4', label: 'Custom classes' },
         reverse: true,
     },
@@ -47,14 +49,15 @@ export const FEATURE_SPOTLIGHTS = [
         eyebrow: 'World & story',
         title: '400+',
         titleAccent: 'New Quests',
-        text: 'Original zones and over four hundred new quests weave into the same Classic+ journey — hubs, storylines, and discoveries that make Azeroth feel unexplored again.',
+        text: 'Over four hundred new quests are live today — hubs, storylines, and discoveries across Azeroth. New zones join the journey as they ship on the content roadmap.',
         bullets: [
-            'Handcrafted zones beyond retail Classic',
-            '400+ original quests and story threads',
-            'Content that respects your existing progress',
+            '400+ original quests and story threads — live now',
+            'New zones on the content roadmap',
+            'Patches that respect your existing progress',
         ],
         icon: icon('quests'),
         iconAlt: 'Quests',
+        image: resolveFeatureImage('quests'),
         stat: { value: '400+', label: 'New quests' },
     },
 ];
@@ -104,8 +107,8 @@ export const FEATURE_CATEGORIES = [
         description: 'New land and stories across Azeroth.',
         items: [
             {
-                title: 'New zones',
-                text: 'Original areas wired into the leveling path and endgame.',
+                title: 'New zones (roadmap)',
+                text: 'Original areas wired into the leveling path — shipping on the roadmap.',
                 icon: icon('zones'),
             },
             {
@@ -115,7 +118,7 @@ export const FEATURE_CATEGORIES = [
             },
             {
                 title: 'Vanilla soul',
-                text: 'Familiar Azeroth — not an out-of-era Northrend trip.',
+                text: 'Familiar Azeroth — true Vanilla pacing end to end.',
                 icon: icon('vanilla'),
             },
         ],
@@ -145,22 +148,22 @@ export const FEATURE_CATEGORIES = [
     {
         id: 'endgame',
         name: 'Raids & dungeons',
-        description: 'Classic+ endgame with room to grow.',
+        description: 'Vanilla endgame today — new tiers on the roadmap.',
         items: [
             {
                 title: 'Vanilla raids',
-                text: 'MC, BWL, AQ, Naxx — tuned for our Classic+ progression.',
+                text: 'MC, BWL, AQ, Naxx — live and tuned for Classic+ progression.',
                 icon: icon('raids'),
             },
             {
-                title: '5-man content',
-                text: 'Dungeons that matter from first run to pre-raid gearing.',
-                icon: icon('dungeons'),
+                title: 'New raids (roadmap)',
+                text: 'Original raid tiers arriving in signed launcher patches.',
+                icon: icon('raids'),
             },
             {
-                title: 'Ongoing updates',
-                text: 'Patches and addons ship through the launcher as we expand.',
-                icon: icon('launcher'),
+                title: 'New dungeons (roadmap)',
+                text: 'Fresh 5-player instances from leveling through pre-raid.',
+                icon: icon('dungeons'),
             },
         ],
     },

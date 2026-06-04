@@ -37,7 +37,7 @@ const RealmFeatures = ({ showViewAll = true, compact = false, showHeading = true
 
             <div className="feature-categories">
                 {FEATURE_CATEGORIES.map((cat) => (
-                    <div key={cat.id} className="feature-category">
+                    <div key={cat.id} id={cat.id} className="feature-category">
                         <header className="feature-category-header">
                             <h3 className="feature-category-name">{cat.name}</h3>
                             <p className="feature-category-desc">{cat.description}</p>

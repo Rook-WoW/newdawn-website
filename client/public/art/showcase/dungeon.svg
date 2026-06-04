@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Dungeon placeholder">
+  <rect width="800" height="450" fill="#080605"/>
+  <rect x="200" y="60" width="400" height="330" fill="#12100e" stroke="#5a4828" stroke-width="3"/>
+  <path d="M360 60 L400 20 L440 60" fill="#1e1810" stroke="#c8922a" stroke-width="2"/>
+  <rect x="360" y="200" width="80" height="120" fill="#0a0806" stroke="#8a6a32" stroke-width="2"/>
+  <ellipse cx="400" cy="380" rx="200" ry="20" fill="#000" opacity="0.5"/>
+  <text x="400" y="400" text-anchor="middle" fill="#8a6a32" font-family="Georgia,serif" font-size="14" letter-spacing="4">DROP SCREENSHOT: dungeon.jpg</text>
+</svg>

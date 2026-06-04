@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -9,12 +9,18 @@ import NewsPage from './pages/NewsPage';
 import NewsArticlePage from './pages/NewsArticlePage';
 import SignupPage from './pages/SignupPage';
 import LoginPage from './pages/LoginPage';
+import SupportPage from './pages/SupportPage';
 import AdminPage from './pages/AdminPage';
 import AdminNewsEditPage from './pages/AdminNewsEditPage';
 
 const App = () => {
     const location = useLocation();
     const isHome = location.pathname === '/';
+
+    useEffect(() => {
+        document.documentElement.classList.toggle('home-scroll', isHome);
+        return () => document.documentElement.classList.remove('home-scroll');
+    }, [isHome]);
 
     return (
         <div className={`site ${isHome ? 'site--home' : ''}`}>
@@ -27,6 +33,8 @@ const App = () => {
                     <Route path="/news/:slug" element={<NewsArticlePage />} />
                     <Route path="/signup" element={<SignupPage />} />
                     <Route path="/login" element={<LoginPage />} />
+                    <Route path="/support" element={<SupportPage />} />
+                    <Route path="/shop" element={<SupportPage />} />
                     <Route
                         path="/admin"
                         element={

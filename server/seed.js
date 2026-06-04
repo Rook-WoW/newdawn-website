@@ -24,7 +24,7 @@ export const seedIfEmpty = async () => {
                 post_date: '2026-05-31',
                 title: 'Welcome to New Dawn',
                 summary:
-                    '3.3.5a, meticulously Vanilla — new classes, new zones, and 400+ original quests. The realm is open.',
+                    'New Dawn is live — true Vanilla Classic+. See the site roadmap for what is playable today.',
                 body: 'Create your account, download the launcher, and begin your Classic+ journey.',
                 image: 'https://cdn.newdawn.gg/news/launch-banner.jpg',
                 pinned: 1,

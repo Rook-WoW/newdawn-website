@@ -7,7 +7,7 @@ const SectionHeading = ({ eyebrow, title, subtitle }) => (
             {title}
             {subtitle && <span>{subtitle}</span>}
         </h2>
-        <div className="wow-section-rule" aria-hidden="true">
+        <div className="wow-section-rule wow-section-rule--winged" aria-hidden="true">
             <span className="wow-section-rule-diamond" />
         </div>
     </div>

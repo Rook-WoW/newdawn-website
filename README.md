@@ -13,6 +13,7 @@ Public site and admin API for the New Dawn WoW Classic+ realm — home, news, fe
 cp .env.example .env
 npm install
 npm run icons:fetch   # optional: WoW-style feature icons
+# Add your own screenshots: client/public/art/showcase/*.jpg (see client/public/art/README.md)
 npm run dev
 ```
 
@@ -39,7 +40,17 @@ npm run build
 npm run start
 ```
 
+## Documentation
+
+| Doc | Description |
+|-----|-------------|
+| [docs/platform-vmangos-donations.md](docs/platform-vmangos-donations.md) | **Platform guide:** vMaNGOS unified accounts (SRP/SOAP), Donation Points, shop delivery, admin grants |
+
+**vMaNGOS shop (quick start):** set `VMANGOS_ENABLED=1`, MySQL + SOAP in `.env`, `SOAP.Enabled = 1` in `mangosd.conf`, item IDs in `SHOP_ITEM_PET` / `SHOP_ITEM_TABARD`. Players log in at `/support`, buy with DP, items mail to selected character.
+
 ## Related
 
 - [newdawn-launcher](https://github.com/Rook-WoW/newdawn-launcher) — Electron game launcher
+- [vmangos/core](https://github.com/vmangos/core) — Vanilla emulator
+- [vmangos/wiki](https://github.com/vmangos/wiki) — Server install and configuration
 - Manifest / patches — `newdawn-manifest` repo (signed `manifest.json`)

@@ -7,6 +7,9 @@ import { seedIfEmpty } from './seed.js';
 import authRoutes from './routes/auth.js';
 import newsRoutes from './routes/news.js';
 import publicRoutes from './routes/public.js';
+import walletRoutes from './routes/wallet.js';
+import shopRoutes from './routes/shop.js';
+import adminWalletRoutes from './routes/adminWallet.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4000);
@@ -38,6 +41,9 @@ app.get('/api/health', (_, res) => res.json({ ok: true }));
 
 app.use('/api/public', publicRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/wallet', walletRoutes);
+app.use('/api/shop', shopRoutes);
+app.use('/api/admin/wallet', adminWalletRoutes);
 app.use('/api/admin/news', newsRoutes);
 
 if (isProd) {

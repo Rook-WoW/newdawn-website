@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import db from '../db.js';
+import { isVmangosEnabled } from '../config/vmangos.js';
 
 const router = Router();
 
@@ -11,8 +12,10 @@ const siteInfo = () => ({
     onlinePlayers: Number(process.env.SITE_ONLINE_PLAYERS || 0),
     discordUrl: process.env.SITE_DISCORD_URL || 'https://discord.gg/newdawn',
     launcherRepo: process.env.SITE_LAUNCHER_REPO || 'https://github.com/Rook-WoW/newdawn-launcher',
+    donateUrl: process.env.SITE_DONATE_URL || '',
+    shopConnected: isVmangosEnabled(),
     tagline:
-        '3.3.5a client, meticulously Vanilla — new classes, new zones, 400+ original quests.',
+        'Authentic Vanilla Classic+ — built to expand, not replace, the era you remember.',
     newQuestCount: 400,
 });
 

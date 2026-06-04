@@ -40,9 +40,7 @@ const SignupPage = () => {
             <header className="page-header">
                 <p className="section-heading-eyebrow">Join the realm</p>
                 <h1>Create Account</h1>
-                <p>
-                    Register for Classic+ on 3.3.5a — new classes, new zones, and 400+ quests await.
-                </p>
+                <p>Free account for the New Dawn realm. Install the launcher after signup.</p>
             </header>
 
             <form className="auth-form wow-panel" onSubmit={handleSubmit}>

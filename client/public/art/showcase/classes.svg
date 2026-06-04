@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Classes placeholder">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#8b0000" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0d0b0a" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <circle cx="400" cy="200" r="90" fill="none" stroke="#c8922a" stroke-width="2" opacity="0.4"/>
+  <circle cx="400" cy="200" r="70" fill="none" stroke="#f0d878" stroke-width="1" opacity="0.25"/>
+  <path d="M400 120 L430 200 L520 210 L450 270 L470 360 L400 310 L330 360 L350 270 L280 210 L370 200 Z" fill="#1e1810" stroke="#8a6a32" stroke-width="1.5"/>
+  <text x="400" y="400" text-anchor="middle" fill="#8a6a32" font-family="Georgia,serif" font-size="14" letter-spacing="4">DROP SCREENSHOT: classes.jpg</text>
+</svg>

@@ -1,16 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { apiFetch } from '../api/client';
 import RealmPanel from '../components/RealmPanel';
 import NewsCarousel from '../components/NewsCarousel';
-import RealmFeatures from '../components/RealmFeatures';
 import PlaySignupSection from '../components/PlaySignupSection';
 import SectionHeading from '../components/SectionHeading';
+import WowEventCard from '../components/WowEventCard';
+import ContentRoadmap from '../components/ContentRoadmap';
+import HomeFeaturesTeaser from '../components/HomeFeaturesTeaser';
+import ScrollReveal from '../components/ScrollReveal';
 import { resolveHeroImage } from '../config/art';
 import { SITE_COPY } from '../config/copy';
 import HeroHighlights from '../components/HeroHighlights';
 
+const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 const HomePage = () => {
+    const location = useLocation();
     const [site, setSite] = useState(null);
     const [posts, setPosts] = useState([]);
     const [error, setError] = useState(null);
@@ -30,23 +38,42 @@ const HomePage = () => {
         })();
     }, []);
 
+    useEffect(() => {
+        if (!location.hash) return;
+        const id = location.hash.replace('#', '');
+        const timer = window.setTimeout(() => scrollToSection(id), 100);
+        return () => window.clearTimeout(timer);
+    }, [location.hash, posts]);
+
     const heroStyle = {
         backgroundImage: `url(${resolveHeroImage(site?.heroImage)})`,
     };
 
     return (
         <div className="home">
-            <section className="home-hero" style={heroStyle}>
+            <section className="home-hero home-snap-section" style={heroStyle}>
                 <div className="home-hero-vignette" />
                 <div className="home-hero-grain" aria-hidden="true" />
 
                 <div className="home-hero-content">
                     <div className="home-hero-main">
-                        <p className="home-expansion">{SITE_COPY.expansionLabel}</p>
-                        <h1 className="home-title">
-                            <span className="home-title-small">World of Warcraft</span>
-                            New Dawn
-                        </h1>
+                        <div className="home-hero-brand">
+                            <div className="wow-hero-logo wow-hero-logo--center">
+                                <div className="wow-hero-logo-rule" aria-hidden="true">
+                                    <span />
+                                    <span />
+                                    <span />
+                                </div>
+                                <p className="wow-hero-logo-eyebrow">World of Warcraft</p>
+                                <h1 className="wow-hero-logo-name">New Dawn</h1>
+                                <div className="wow-hero-logo-rule" aria-hidden="true">
+                                    <span />
+                                    <span />
+                                    <span />
+                                </div>
+                            </div>
+                            <p className="home-hero-badge">Now live · Free to play</p>
+                        </div>
                         <p className="home-tagline">{site?.tagline ?? SITE_COPY.tagline}</p>
                         <p className="home-lead">{SITE_COPY.heroLead}</p>
                         <HeroHighlights />
@@ -63,7 +90,6 @@ const HomePage = () => {
                                 Download Launcher
                             </a>
                         </div>
-                        <p className="home-platform">Windows &amp; Linux · Free to play</p>
                     </div>
 
                     <div className="home-hero-side">
@@ -85,13 +111,18 @@ const HomePage = () => {
                     </div>
                 </div>
 
-                <div className="home-hero-scroll" aria-hidden="true">
+                <button
+                    type="button"
+                    className="home-hero-scroll"
+                    onClick={() => scrollToSection('news')}
+                    aria-label="Scroll to latest news"
+                >
                     <span>Scroll</span>
-                    <span className="home-hero-scroll-line" />
-                </div>
+                    <span className="home-hero-scroll-line" aria-hidden="true" />
+                </button>
             </section>
 
-            <section className="home-news-section">
+            <ScrollReveal id="news" className="home-news-section home-snap-section">
                 <div className="home-section-inner">
                     <SectionHeading
                         eyebrow="Chronicle"
@@ -106,49 +137,85 @@ const HomePage = () => {
                         </Link>
                     </div>
                 </div>
-            </section>
+            </ScrollReveal>
 
-            <RealmFeatures />
+            <ScrollReveal id="events" className="home-events-section home-snap-section" delay={80}>
+                <div className="home-section-inner">
+                    <SectionHeading
+                        eyebrow="Realm Calendar"
+                        title="This Week"
+                        subtitle="On the realm"
+                    />
+                    <div className="home-events-grid">
+                        {SITE_COPY.events.map((ev, index) => (
+                            <ScrollReveal
+                                key={ev.title}
+                                as="div"
+                                className="home-event-reveal"
+                                delay={120 + index * 60}
+                            >
+                                <WowEventCard
+                                    type={ev.type}
+                                    title={ev.title}
+                                    date={ev.date}
+                                    description={ev.description}
+                                />
+                            </ScrollReveal>
+                        ))}
+                    </div>
+                </div>
+            </ScrollReveal>
 
-            <section className="home-faq-section">
+            <ScrollReveal as="div" id="roadmap" className="home-snap-section" delay={60}>
+                <ContentRoadmap />
+            </ScrollReveal>
+
+            <ScrollReveal as="div" id="explore" className="home-snap-section" delay={80}>
+                <HomeFeaturesTeaser />
+            </ScrollReveal>
+
+            <ScrollReveal id="faq" className="home-faq-section home-snap-section" delay={60}>
                 <div className="home-section-inner">
                     <SectionHeading
                         eyebrow="FAQ"
-                        title="Frequently Asked"
-                        subtitle="Questions"
+                        title="Quick"
+                        subtitle="Answers"
                     />
-                    <dl className="faq-list">
-                        <div className="faq-item wow-panel">
+                    <dl className="faq-list faq-list--compact">
+                        <div className="faq-item wow-panel wow-panel-framed">
                             <dt>What is New Dawn?</dt>
                             <dd>{SITE_COPY.faq.what}</dd>
                         </div>
-                        <div className="faq-item wow-panel">
-                            <dt>Is this Wrath of the Lich King?</dt>
-                            <dd>
-                                The client is 3.3.5a — we use it for stability and tooling — but the
-                                experience is meticulously tuned back toward Vanilla: Classic+ pacing,
-                                not Northrend progression. New classes, zones, and 400+ quests sit on
-                                that foundation.
-                            </dd>
+                        <div className="faq-item wow-panel wow-panel-framed">
+                            <dt>Is this true Vanilla?</dt>
+                            <dd>{SITE_COPY.faq.vanilla}</dd>
                         </div>
-                        <div className="faq-item wow-panel">
-                            <dt>Is it free to play?</dt>
-                            <dd>{SITE_COPY.faq.free}</dd>
-                        </div>
-                        <div className="faq-item wow-panel">
-                            <dt>How do I start playing?</dt>
+                        <div className="faq-item wow-panel wow-panel-framed">
+                            <dt>How do I start?</dt>
                             <dd>{SITE_COPY.faq.start}</dd>
+                        </div>
+                        <div className="faq-item wow-panel wow-panel-framed">
+                            <dt>Are donations required?</dt>
+                            <dd>
+                                {SITE_COPY.faq.donate}{' '}
+                                <Link to="/support">Donation shop</Link>
+                            </dd>
                         </div>
                     </dl>
                 </div>
-            </section>
+            </ScrollReveal>
 
-            <div className="home-section-inner home-play-wrap">
+            <ScrollReveal
+                as="div"
+                id="play"
+                className="home-section-inner home-play-wrap home-snap-section"
+                delay={80}
+            >
                 <PlaySignupSection
                     clientUrl={site?.clientDownloadUrl}
                     launcherUrl={site?.launcherRepo}
                 />
-            </div>
+            </ScrollReveal>
         </div>
     );
 };

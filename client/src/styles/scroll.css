@@ -1,0 +1,98 @@
+/* Modern scroll: snap sections, reveal on enter, fixed-header offset */
+
+html {
+    scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    html.home-scroll {
+        scroll-snap-type: y proximity;
+    }
+
+    .home-snap-section {
+        scroll-snap-align: start;
+        scroll-snap-stop: normal;
+    }
+
+    .home-hero.home-snap-section {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    html.home-scroll {
+        scroll-snap-type: none;
+    }
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+@keyframes scroll-cue-bounce {
+    0%,
+    100% {
+        transform: scaleY(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scaleY(1.15) translateY(4px);
+        opacity: 1;
+    }
+}
+
+.home-hero-scroll {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    padding: 8px 16px;
+    transition: color 0.15s;
+}
+
+.home-hero-scroll:hover,
+.home-hero-scroll:focus-visible {
+    color: var(--gold-light);
+    outline: none;
+}
+
+.home-hero-scroll:focus-visible {
+    box-shadow: 0 0 0 2px var(--gold-dim);
+    border-radius: 4px;
+}
+
+.home-hero-scroll-line {
+    animation: scroll-cue-bounce 2.2s ease-in-out infinite;
+}
+
+.site-header--overlay.site-header--scrolled {
+    background: rgba(13, 11, 10, 0.96);
+    border-bottom-color: rgba(200, 146, 42, 0.2);
+    backdrop-filter: blur(12px);
+}

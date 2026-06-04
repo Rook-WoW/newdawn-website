@@ -33,6 +33,28 @@
     gap: 32px;
     align-items: center;
     padding: 32px 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-spotlight-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.22;
+    pointer-events: none;
+}
+
+.feature-spotlight-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feature-spotlight-visual,
+.feature-spotlight-body {
+    position: relative;
+    z-index: 1;
 }
 
 .feature-spotlight--reverse {
