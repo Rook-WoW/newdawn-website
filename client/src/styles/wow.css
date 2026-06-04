@@ -1,16 +1,18 @@
-/* WoW private-server visual language (Ascension / Turtle WoW inspired) */
+/* WoW private-server visual language (Ascension / Turtle WoW inspired)
+   Logo treatment inspired by Sonceri's WoW expansion PSD framework:
+   circular crest + layered frame + title/subtitle rules + ornate panel borders */
 
 .wow-panel {
     background: linear-gradient(
         180deg,
-        rgba(22, 18, 32, 0.96) 0%,
-        rgba(10, 8, 16, 0.98) 100%
+        rgba(30, 24, 20, 0.96) 0%,
+        rgba(15, 12, 10, 0.98) 100%
     );
-    border: 1px solid #3d3428;
+    border: 1px solid #4a3c28;
     box-shadow:
-        inset 0 1px 0 rgba(230, 168, 48, 0.12),
-        inset 0 0 24px rgba(0, 0, 0, 0.4),
-        0 8px 32px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(240, 216, 120, 0.15),
+        inset 0 0 24px rgba(0, 0, 0, 0.6),
+        0 8px 32px rgba(0, 0, 0, 0.7);
     position: relative;
 }
 
@@ -38,7 +40,11 @@
     font-family: var(--font-display);
     font-size: clamp(28px, 4vw, 42px);
     letter-spacing: 0.06em;
-    color: var(--gold-light);
+    color: #f0d878;
+    background: linear-gradient(180deg, #fff 0%, #f0d878 40%, #c8922a 80%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
     margin-top: 4px;
 }
 
@@ -61,9 +67,10 @@
 .wow-section-rule-diamond {
     width: 8px;
     height: 8px;
-    background: var(--gold);
+    background: #8b0000;
     transform: rotate(45deg);
-    box-shadow: 0 0 8px var(--gold);
+    box-shadow: 0 0 8px rgba(255, 68, 68, 0.8);
+    border: 1px solid #f0d878;
 }
 
 .btn-wow {
@@ -75,31 +82,32 @@
     font-family: var(--font-serif);
     font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     text-decoration: none;
-    color: #1a1208;
-    background: linear-gradient(180deg, #f0d878 0%, #c8922a 45%, #8a6018 100%);
-    border: 2px solid #f8e4a0;
+    color: #f0d878;
+    background: linear-gradient(180deg, #8b0000 0%, #4a0000 100%);
+    border: 2px solid #8a6a32;
     box-shadow:
-        0 0 20px rgba(200, 146, 42, 0.35),
-        0 4px 12px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
-    transition: filter 0.15s, transform 0.15s;
+        inset 0 0 10px rgba(0,0,0,0.8),
+        inset 0 1px 0 rgba(255, 100, 100, 0.3),
+        0 4px 12px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    transition: filter 0.15s, transform 0.15s, border-color 0.15s;
 }
 
 .btn-wow:hover {
-    filter: brightness(1.1);
+    filter: brightness(1.2);
     transform: translateY(-1px);
     text-decoration: none;
-    color: #1a1208;
+    color: #fff;
+    border-color: #c8922a;
 }
 
 .btn-wow-outline {
-    background: linear-gradient(180deg, rgba(30, 24, 40, 0.9), rgba(12, 10, 18, 0.95));
+    background: linear-gradient(180deg, rgba(40, 30, 20, 0.9), rgba(20, 15, 10, 0.95));
     color: var(--gold-light);
-    border: 1px solid var(--gold-dim);
+    border: 1px solid var(--border-gold);
     box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
@@ -107,4 +115,644 @@
 .btn-wow-outline:hover {
     border-color: var(--gold);
     color: #fff;
+}
+
+.wow-panel-parchment {
+    background: #e8d8b8;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.15) 100%),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+    border: 2px solid #5a4828;
+    border-radius: 4px;
+    color: #3a2818;
+    box-shadow: inset 0 0 30px rgba(100, 60, 20, 0.3), 0 8px 24px rgba(0,0,0,0.6);
+    position: relative;
+}
+
+.wow-panel-parchment::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(90, 72, 40, 0.4);
+    pointer-events: none;
+}
+
+.wow-panel-parchment .roadmap-column-title,
+.wow-panel-parchment .roadmap-item-title {
+    color: #4a1010;
+    text-shadow: none;
+}
+
+.wow-panel-parchment .roadmap-item-blurb {
+    color: #5a4828;
+}
+
+.wow-panel-parchment .roadmap-column-header {
+    border-bottom: 1px solid rgba(90, 72, 40, 0.3);
+}
+
+.wow-panel-parchment .roadmap-item {
+    border-top: 1px solid rgba(90, 72, 40, 0.2);
+}
+
+.wow-panel-parchment .roadmap-status--upcoming {
+    color: #8a6a32;
+    border-color: rgba(138, 106, 50, 0.6);
+    background: rgba(138, 106, 50, 0.1);
+}
+
+.wow-panel-parchment .roadmap-status--live {
+    color: #2a6a32;
+    border-color: rgba(42, 106, 50, 0.6);
+    background: rgba(42, 106, 50, 0.1);
+}
+
+/* ── Ornate panel: corner L-bracket marks ──────────────────────────── */
+.wow-panel-framed {
+    --wow-frame-size: 18px;
+    --wow-frame-offset: 4px;
+    --wow-frame-gutter: calc(var(--wow-frame-offset) + var(--wow-frame-size) + 4px);
+    --_corner-svg-tl: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 16 L2 16 L2 2' stroke='%23c8922a' stroke-width='1.8' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+    --_corner-svg-tr: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 16 L16 16 L16 2' stroke='%23c8922a' stroke-width='1.8' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+    --_corner-svg-bl: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 2 L2 2 L2 16' stroke='%23c8922a' stroke-width='1.8' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+    --_corner-svg-br: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2 L16 2 L16 16' stroke='%23c8922a' stroke-width='1.8' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+    position: relative;
+    isolation: isolate;
+    padding: var(--wow-frame-gutter);
+    background-image: none;
+}
+
+/* Corners sit behind content so text/buttons are not covered */
+.wow-panel-framed::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        var(--_corner-svg-tl),
+        var(--_corner-svg-tr),
+        var(--_corner-svg-bl),
+        var(--_corner-svg-br);
+    background-position:
+        top var(--wow-frame-offset) left var(--wow-frame-offset),
+        top var(--wow-frame-offset) right var(--wow-frame-offset),
+        bottom var(--wow-frame-offset) left var(--wow-frame-offset),
+        bottom var(--wow-frame-offset) right var(--wow-frame-offset);
+    background-repeat: no-repeat;
+    background-size: var(--wow-frame-size) var(--wow-frame-size);
+}
+
+.wow-panel-framed > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Full-bleed panels: media to the edge; corners overlay art only */
+.wow-panel-framed.wow-event-card,
+.wow-panel-framed.showcase-tile,
+.wow-panel-framed.realm-panel,
+.wow-panel-framed.wow-announcement {
+    padding: 0;
+}
+
+/* ── Hero expansion logo title treatment ───────────────────────────── */
+/*
+   Structure:
+     <div class="wow-hero-logo">
+       <div class="wow-hero-logo-rule" aria-hidden="true"><span/><span/><span/></div>
+       <p class="wow-hero-logo-eyebrow">World of Warcraft</p>
+       <h1 class="wow-hero-logo-name">New Dawn</h1>
+       <div class="wow-hero-logo-rule" aria-hidden="true"><span/><span/><span/></div>
+     </div>
+*/
+.wow-hero-logo {
+    display: inline-block;
+    text-align: left;
+}
+
+.wow-hero-logo--center {
+    text-align: center;
+    width: min(100%, 520px);
+}
+
+.wow-hero-logo--center .wow-hero-logo-eyebrow {
+    text-align: center;
+}
+
+.wow-hero-logo--center .wow-hero-logo-name {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.wow-hero-logo--center .wow-hero-logo-rule span:first-child,
+.wow-hero-logo--center .wow-hero-logo-rule span:last-child {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold-dim) 15%,
+        #8b0000 40%,
+        #f0d878 50%,
+        #8b0000 60%,
+        var(--gold-dim) 85%,
+        transparent
+    );
+}
+
+.wow-hero-logo--center .wow-hero-logo-rule span:last-child {
+    max-width: none;
+}
+
+.wow-hero-logo-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.wow-hero-logo-rule span:first-child,
+.wow-hero-logo-rule span:last-child {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), #8b0000 45%, #f0d878 65%, #8b0000 85%, transparent);
+}
+
+.wow-hero-logo-rule span:last-child {
+    background: linear-gradient(270deg, transparent, transparent 5%, #8b0000 40%, transparent);
+    max-width: 80px;
+}
+
+.wow-hero-logo-rule span:nth-child(2) {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.wow-hero-logo-rule span:nth-child(2)::before,
+.wow-hero-logo-rule span:nth-child(2)::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.wow-hero-logo-rule span:nth-child(2)::before {
+    background: var(--gold-dim);
+    width: 3.5px;
+    height: 3.5px;
+}
+
+.wow-hero-logo-eyebrow {
+    font-family: var(--font-serif);
+    font-size: 10px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+}
+
+/* ── Shared rule used by WowFullLogo, WowEventCard sep, WowAnnouncementBanner */
+.wow-logo-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    width: 100%;
+    max-width: 480px;
+}
+
+.wow-logo-rule-wing {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim) 0%, #8b0000 40%, #f0d878 65%, #8b0000 85%, transparent);
+}
+
+.wow-logo-rule-wing--r {
+    background: linear-gradient(270deg, var(--gold-dim) 0%, #8b0000 40%, #f0d878 65%, #8b0000 85%, transparent);
+}
+
+.wow-logo-rule-gem {
+    width: 8px;
+    height: 8px;
+    background: #8b0000;
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(255, 68, 68, 0.8);
+    border: 1px solid #f0d878;
+    flex-shrink: 0;
+}
+
+/* ── WoW Full Expansion Logo ─────────────────────────────────────────── */
+.wow-full-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.wow-full-logo .wow-logo-rule {
+    justify-content: center;
+}
+
+.wow-full-logo-eyebrow {
+    font-family: var(--font-serif);
+    font-size: 10px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0;
+}
+
+.wow-full-logo-crest-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    padding: 10px;
+}
+
+.wow-full-logo-crest-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 146, 42, 0.35);
+    box-shadow:
+        0 0 24px rgba(200, 146, 42, 0.18),
+        inset 0 0 20px rgba(0, 0, 0, 0.55);
+}
+
+.wow-full-logo-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: #f0d878;
+    background: linear-gradient(180deg, #fff 0%, #f0d878 40%, #c8922a 80%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(200, 146, 42, 0.4));
+    margin: 4px 0;
+}
+
+.wow-full-logo--sm .wow-full-logo-title { font-size: clamp(28px, 4vw, 40px); }
+.wow-full-logo--md .wow-full-logo-title { font-size: clamp(40px, 5.5vw, 60px); }
+.wow-full-logo--lg .wow-full-logo-title { font-size: clamp(56px, 8vw, 96px); }
+
+.wow-full-logo-tagline {
+    font-family: var(--font-serif);
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 2px;
+}
+
+/* ── WoW Event Card ───────────────────────────────────────────────────── */
+/*
+   Structure:
+     <div class="wow-event-card wow-panel wow-panel-framed">
+       <div class="wow-event-card-media" style="background-image:url(...)">
+         <div class="wow-event-card-media-shade"/>
+       </div>
+       <div class="wow-event-card-sep"><span/><span class="wow-event-card-sep-gem"/><span/></div>
+       <div class="wow-event-card-body">
+         <span class="wow-event-badge" style="--badge:#c8922a">Raid Night</span>
+         <h3 class="wow-event-card-title">...</h3>
+         <p class="wow-event-card-meta">...</p>
+         <p class="wow-event-card-desc">...</p>
+       </div>
+     </div>
+*/
+.wow-event-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.wow-event-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5), 0 0 24px var(--gold-glow);
+    text-decoration: none;
+    color: inherit;
+}
+
+.wow-event-card-media {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--bg-elevated);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.wow-event-card-media-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(13, 11, 10, 0.88) 100%);
+}
+
+.wow-event-card-sep {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+.wow-event-card-sep span:first-child,
+.wow-event-card-sep span:last-child {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #8b0000, transparent);
+}
+
+.wow-event-card-sep-gem {
+    width: 6px !important;
+    height: 6px !important;
+    background: #8b0000 !important;
+    transform: rotate(45deg);
+    box-shadow: 0 0 6px rgba(255, 68, 68, 0.8);
+    border: 1px solid #f0d878;
+    flex-shrink: 0;
+}
+
+.wow-event-card-body {
+    padding: 14px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.wow-event-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--badge, var(--gold));
+    color: var(--badge, var(--gold));
+    border-radius: 2px;
+    width: fit-content;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.wow-event-badge::before {
+    content: '◆';
+    font-size: 6px;
+    opacity: 0.75;
+}
+
+.wow-event-card-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: var(--gold-light);
+    line-height: 1.25;
+    margin: 0;
+}
+
+.wow-event-card-meta {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0;
+}
+
+.wow-event-card-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* ── WoW Announcement Banner ─────────────────────────────────────────── */
+/*
+   Structure:
+     <div class="wow-announcement wow-panel wow-panel-framed">
+       <div class="wow-announcement-content">...</div>
+       <div class="wow-announcement-art" style="background-image:url(...)">
+         <div class="wow-announcement-art-vignette"/>
+       </div>
+     </div>
+*/
+.wow-announcement {
+    display: grid;
+    grid-template-columns: 1fr min(380px, 38%);
+    overflow: hidden;
+    min-height: 200px;
+}
+
+.wow-announcement--img-left {
+    grid-template-columns: min(380px, 38%) 1fr;
+}
+
+.wow-announcement-content {
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+    position: relative;
+}
+
+.wow-announcement-content::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 0;
+    bottom: 20px;
+    width: 1px;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        var(--gold-dim) 25%,
+        rgba(200, 146, 42, 0.5) 50%,
+        var(--gold-dim) 75%,
+        transparent
+    );
+}
+
+.wow-announcement--img-left .wow-announcement-content::after {
+    right: auto;
+    left: 0;
+}
+
+.wow-announcement-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 4px;
+}
+
+/* reuse shared rule but left-anchored */
+.wow-ann-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    max-width: 400px;
+}
+
+.wow-ann-rule-wing {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), #8b0000 50%, transparent);
+    max-width: 120px;
+}
+
+.wow-ann-rule-wing--r {
+    background: linear-gradient(270deg, transparent, transparent);
+    max-width: 0;
+    flex: 0;
+}
+
+.wow-ann-rule-gem {
+    width: 7px;
+    height: 7px;
+    background: #8b0000;
+    transform: rotate(45deg);
+    box-shadow: 0 0 7px rgba(255, 68, 68, 0.65);
+    border: 1px solid #f0d878;
+    flex-shrink: 0;
+}
+
+.wow-ann-rule--sub .wow-ann-rule-wing {
+    max-width: 60px;
+    opacity: 0.5;
+}
+
+.wow-announcement-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.5vw, 42px);
+    line-height: 1.05;
+    color: #f0d878;
+    background: linear-gradient(180deg, #fff 0%, #f0d878 40%, #c8922a 80%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+    margin: 4px 0;
+    letter-spacing: 0.02em;
+}
+
+.wow-announcement-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 4px 0 14px;
+}
+
+.wow-announcement-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.wow-announcement-art {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    min-height: 200px;
+}
+
+.wow-announcement-art-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 12, 10, 0.85) 0%,
+        rgba(15, 12, 10, 0.3) 50%,
+        transparent 100%
+    );
+}
+
+.wow-announcement-art-vignette--r {
+    background: linear-gradient(
+        270deg,
+        rgba(15, 12, 10, 0.85) 0%,
+        rgba(15, 12, 10, 0.3) 50%,
+        transparent 100%
+    );
+}
+
+@media (max-width: 768px) {
+    .wow-announcement,
+    .wow-announcement--img-left {
+        grid-template-columns: 1fr;
+    }
+    .wow-announcement-art {
+        display: none;
+    }
+    .wow-announcement-content::after {
+        display: none;
+    }
+    .wow-announcement-content {
+        padding: 24px 20px;
+    }
+}
+
+.wow-hero-logo-name {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8vw, 86px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: #f0d878;
+    background: linear-gradient(180deg, #fff 0%, #f0d878 40%, #c8922a 80%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(200, 146, 42, 0.4));
+    margin: 0;
+}
+
+/* ── Crest emblem in the nav header ───────────────────────────────── */
+.site-logo-crest {
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(200, 146, 42, 0.5));
+    flex-shrink: 0;
+}
+
+/* ── Enhanced section rule (replaces plain diamond) ───────────────── */
+.wow-section-rule--winged::before,
+.wow-section-rule--winged::after {
+    background: linear-gradient(90deg, transparent, var(--gold-dim) 20%, var(--gold) 60%, transparent);
+    height: 1px;
+}
+
+.wow-section-rule--winged .wow-section-rule-diamond {
+    position: relative;
+}
+
+.wow-section-rule--winged .wow-section-rule-diamond::before,
+.wow-section-rule--winged .wow-section-rule-diamond::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    background: var(--gold-dim);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.wow-section-rule--winged .wow-section-rule-diamond::before {
+    right: 14px;
+}
+
+.wow-section-rule--winged .wow-section-rule-diamond::after {
+    left: 14px;
 }

@@ -1,10 +1,16 @@
 import React from 'react';
+import ArtImage from './ArtImage';
 import GameIcon from './GameIcon';
 
 const FeatureSpotlight = ({ spotlight }) => (
     <article
         className={`feature-spotlight wow-panel ${spotlight.reverse ? 'feature-spotlight--reverse' : ''}`}
     >
+        {spotlight.image && (
+            <div className="feature-spotlight-bg" aria-hidden="true">
+                <ArtImage src={spotlight.image} alt="" />
+            </div>
+        )}
         <div className="feature-spotlight-visual">
             {spotlight.icons?.length > 0 ? (
                 <div className="feature-spotlight-icon-grid" aria-label="Custom classes">

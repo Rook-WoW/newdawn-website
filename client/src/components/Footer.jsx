@@ -7,13 +7,13 @@ const Footer = () => (
             <div className="site-footer-brand">
                 <span className="site-footer-logo">New Dawn</span>
                 <p className="site-footer-tag">
-                    3.3.5a Classic+ — Tinker, Necromancer, Warden, Spellbreaker, new zones, 400+ quests. Not
-                    affiliated with Blizzard Entertainment.
+                    True Vanilla Classic+ private realm. Not affiliated with Blizzard Entertainment.
                 </p>
             </div>
             <nav className="site-footer-nav" aria-label="Footer">
                 <Link to="/features">Features</Link>
                 <Link to="/news">News</Link>
+                <Link to="/support">Donation Shop</Link>
                 <Link to="/signup">Sign Up</Link>
                 <Link to="/login">Log In</Link>
                 <a href="https://newdawn.gg/wiki" target="_blank" rel="noopener noreferrer">

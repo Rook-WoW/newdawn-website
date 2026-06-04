@@ -8,7 +8,7 @@ const RealmPanel = ({ site }) => {
     const realms = [
         {
             name: 'New Dawn',
-            type: 'Classic+ · 3.3.5a client',
+            type: 'Classic+ · True Vanilla',
             status: online ? 'online' : 'offline',
             players,
         },
@@ -21,7 +21,7 @@ const RealmPanel = ({ site }) => {
     ];
 
     return (
-        <div className="realm-panel wow-panel">
+        <div className="realm-panel wow-panel wow-panel-framed">
             <div className="realm-panel-header">Realm Status</div>
             <ul className="realm-list">
                 {realms.map((realm) => (

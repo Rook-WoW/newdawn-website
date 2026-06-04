@@ -7,31 +7,27 @@
 }
 
 :root {
-    --bg: #050508;
-    --bg-surface: #0c0a12;
-    --bg-elevated: #14101c;
-    --border: #2a2438;
-    --border-gold: #5a4828;
+    --bg: #0d0b0a;
+    --bg-surface: #14110e;
+    --bg-elevated: #1e1915;
+    --border: #3d3428;
+    --border-gold: #8a6a32;
     --gold: #c8922a;
-    --gold-light: #e6a830;
+    --gold-light: #f0d878;
     --gold-dim: #6a4010;
     --gold-glow: rgba(200, 146, 42, 0.35);
     --purple-deep: #1a1028;
     --purple-mid: #2a1840;
     --green: #4caf50;
-    --red: #e53935;
+    --red: #8b0000;
     --text: #e8e4dc;
-    --text-dim: #9a94a8;
-    --text-muted: #5c5668;
+    --text-dim: #b5a994;
+    --text-muted: #8c7e6c;
     --font-ui: 'Segoe UI', system-ui, sans-serif;
     --font-serif: 'Cinzel', Georgia, serif;
     --font-display: 'Cinzel Decorative', Georgia, serif;
     --radius: 4px;
     --header-h: 64px;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 html,
@@ -44,9 +40,9 @@ body {
     font-family: var(--font-ui);
     background: var(--bg);
     background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(80, 40, 120, 0.25), transparent),
-        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(200, 146, 42, 0.06), transparent),
-        linear-gradient(180deg, #08060c 0%, #050508 100%);
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 0, 0, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(200, 146, 42, 0.08), transparent),
+        linear-gradient(180deg, #110e0c 0%, #080605 100%);
     color: var(--text);
     font-size: 15px;
     line-height: 1.55;

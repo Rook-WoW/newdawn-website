@@ -3,44 +3,51 @@ export const NEW_DAWN_CLASSES =
     'Tinker, Necromancer, Warden, and Spellbreaker — plus Horde Paladins and Alliance Shamans';
 
 export const SITE_COPY = {
-    expansionLabel: '3.3.5a Client · Meticulously Vanilla',
-    tagline:
-        'Wrath’s engine, Vanilla’s soul — Tinker, Necromancer, Warden, Spellbreaker, new zones, and 400+ quests.',
+    expansionLabel: 'True Vanilla · Classic+',
+    tagline: 'Authentic Vanilla Classic+ — built to expand, not replace, the era you remember.',
     heroLead:
-        'We run on 3.3.5a, then strip and retune until it plays like the Classic you remember — before layering entirely new content on top.',
+        'Create an account, patch with our launcher, and play. Live content and what ships next are listed below.',
 
     highlights: [
-        { value: '400+', label: 'New quests' },
+        { value: '400+', label: 'Quests live' },
         { value: '4', label: 'New classes' },
-        { value: 'New', label: 'Zones' },
-        { value: 'True', label: 'Classic+' },
+        { value: '7', label: 'Live pillars' },
+        { value: '3', label: 'Up next' },
     ],
 
-    features: {
-        classic: {
-            title: 'True Classic+',
-            text: 'A 3.3.5a client meticulously brought back to Vanilla pacing, tone, and progression — not a Wrath leveling curve with a Classic label.',
-        },
-        classes: {
-            title: 'New Classes',
-            text: `${NEW_DAWN_CLASSES}. Six class fantasies you will not find on retail Classic — all built for level 60.`,
-        },
-        zones: {
-            title: 'New Zones',
-            text: 'Original land to explore beyond the world you know — handcrafted zones wired into the same Classic+ journey.',
-        },
-        quests: {
-            title: '400+ New Quests',
-            text: 'Over four hundred new quests — storylines, hubs, and side content that make Azeroth feel discovered again.',
-        },
-    },
-
     featuresIntro:
-        'A 3.3.5a Classic+ realm — meticulously brought back to Vanilla, then expanded with new classes, new zones, and over four hundred original quests. Here is what you get when you roll on New Dawn.',
+        'Deep dives on every custom class, the launcher pipeline, and how Vanilla endgame fits Classic+.',
 
     faq: {
-        what: 'New Dawn is a 3.3.5a Classic+ realm: we use Wrath’s client for stability, then retune the game toward true Vanilla feel. On top of that foundation sit new classes, new zones, 400+ original quests, and our launcher to patch and play.',
-        free: 'Yes. Create an account, download the launcher, and connect at no cost.',
-        start: 'Sign up, install the New Dawn launcher, point it at your 3.3.5a client, run Update, then Play. Realmlist is written for you automatically.',
+        what: 'A true Vanilla private realm with Classic+ additions — custom classes, hundreds of new quests, and a signed launcher. See the roadmap for what is live versus in development.',
+        vanilla:
+            'Yes — level-60 pacing and tone from Vanilla. Classic+ is extra content on that base, not a later expansion.',
+        start: 'Sign up, install the launcher, run Update, then Play. Realmlist is set automatically. Free to play.',
+        donate:
+            'No. The game is free. Optional donations fund the realm via our donation shop — pets, tabards, and character services only. Never gold, gear, or power.',
     },
+
+    events: [
+        {
+            type: 'raid',
+            title: 'Molten Core — Guild Run',
+            date: 'Saturdays · 20:00 Server Time',
+            description:
+                'Guild clear attempts — sign up in Discord. All specs welcome; bring consumables.',
+        },
+        {
+            type: 'pvp',
+            title: 'Warsong Gulch Night',
+            date: 'Fridays · 21:00 Server Time',
+            description:
+                'Premade WSG bracket. Coordinated groups; rank rewards on the line.',
+        },
+        {
+            type: 'event',
+            title: 'Lunar Festival',
+            date: 'Ongoing · Limited Time',
+            description:
+                'Coins of Ancestry from Elders across Azeroth — limited cosmetic rewards.',
+        },
+    ],
 };

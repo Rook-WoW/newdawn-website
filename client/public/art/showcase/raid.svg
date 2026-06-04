@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Raid placeholder">
+  <rect width="800" height="450" fill="#0d0b0a"/>
+  <ellipse cx="400" cy="380" rx="280" ry="40" fill="#8b0000" opacity="0.25"/>
+  <path d="M280 320 L400 80 L520 320 Z" fill="#1a1010" stroke="#c8922a" stroke-width="2"/>
+  <path d="M320 300 L400 140 L480 300 Z" fill="#2a1810" opacity="0.8"/>
+  <circle cx="400" cy="200" r="24" fill="#8b0000" opacity="0.6"/>
+  <text x="400" y="400" text-anchor="middle" fill="#8a6a32" font-family="Georgia,serif" font-size="14" letter-spacing="4">DROP SCREENSHOT: raid.jpg</text>
+</svg>
